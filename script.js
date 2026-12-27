@@ -493,7 +493,7 @@ const divineFeminineBtn = document.querySelector(".entry-divine-feminine-btn");
 const divineFeminine = document.querySelector(".entry-tattoo");
 const divineFeminineHint = document.querySelector("#divine-feminine-hint");
 
-if (divineFeminineBtn) {
+if (divineFeminineBtn && divineFeminine) {
   divineFeminineBtn.addEventListener("click", () => {
     divineFeminine.classList.add("show");
   });
@@ -505,6 +505,20 @@ if (divineFeminineBtn) {
 if (window.innerWidth > 1028 && divineFeminineHint) {
   divineFeminineHint.style.color = "red";
 }
+
+// tape 08 (taylor) 8 button: flashes the image, leaves the song alone
+const taylorBtn = document.querySelector(".entry-taylor-btn");
+const taylorImage = document.querySelector(".entry-taylor");
+
+if (taylorBtn && taylorImage) {
+  taylorBtn.addEventListener("click", () => {
+    taylorImage.classList.add("show");
+  });
+  taylorImage.addEventListener("animationend", () => {
+    taylorImage.classList.remove("show");
+  });
+}
+
 // entry 7 ALC button
 const entryAlcBtn = document.querySelector(".entry-alc-btn");
 const entryAlc = document.querySelector(".entry-alc");
@@ -529,7 +543,7 @@ const poemToggleBtn = document.querySelector('.entry-luv-btn');
 const blogContent = document.getElementById('blog-content');
 const poemContent = document.getElementById('poem-content');
 
-if (poemToggleBtn) {
+if (poemToggleBtn && poemContent) {
   poemToggleBtn.addEventListener('click', () => {
     if (blogContent.style.display !== 'none') {
       blogContent.style.display = 'none';
