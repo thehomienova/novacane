@@ -748,3 +748,57 @@ body.intro-playing {
   }
 }
 
+/* all-tapes: 8 tape shelf, each link sits on its tape in the image */
+.all-tapes-container {
+  position: relative;
+  background-image: url("../images/allTapesBackground2.png");
+}
+
+.all-tapes-container .all-tapes-box {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  height: 10.5%;
+  margin: 0;
+  padding: 0;
+}
+
+.all-tapes-container .all-tapes-one {
+  top: 10.0%;
+}
+
+.all-tapes-container .all-tapes-two {
+  top: 21.6%;
+}
+
+.all-tapes-container .all-tapes-three {
+  top: 33.2%;
+}
+
+.all-tapes-container .all-tapes-four {
+  top: 44.5%;
+}
+
+.all-tapes-container .all-tapes-five {
+  top: 55.5%;
+}
+
+.all-tapes-container .all-tapes-six {
+  top: 66.6%;
+}
+
+.all-tapes-container .all-tapes-seven {
+  top: 77.1%;
+}
+
+.all-tapes-container .all-tapes-eight {
+  top: 87.9%;
+}
+
+@media (min-width: 1025px) {
+  .all-tapes-box:hover {
+    background-color: var(--ghost-white);
+    opacity: 0.3;
+    border-radius: 15px;
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08 - 2027</title>
+    <link rel="stylesheet" href="../css/base.css?v=110" />
+    <link rel="stylesheet" href="../css/entry.css?v=110" />
+    <script defer data-domain="novacane.live" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
+  </head>
+  <body class="tape">
+    <div class="entry">
+      <img src="../images/ass.jpg" alt="ass" class="entry-ass" loading="lazy">
+      <img src="../images/ftp.jpg" alt="ftp" class="entry-ftp" loading="lazy">
+      
+      <video src="../videos/alc.mov" alt="alc" class="entry-alc" muted playsinline webkit-playsinline preload="none"></video>
+    
+      
+      <main class="entry-main"> 
+        <div id="blog-content">
+        <h2 class="entry-title">2027</h2>
+         <p class="now-playing">now playing - taylor by frank ocean</p>
+        <br />
+        <br />
+        <article class="entry-body">
+          <p>
+            its 3am <br />
+            frank ocean dropped tonight <br />
+            said sorry im always late
+          </p>
+          <br />
+          <p>
+            im late too <br />
+            late on getting my degree <br />
+            late on being a good friend <br />
+            late on december 7th <br />
+            (i told yall to come back. i meant last year)
+          </p>
+          <br />
+          <p>
+            so if i owe you a text <br />
+            or a blog post <br />
+            sorry im always late
+          </p>
+          <br />
+          <p>- nova</p>
+          <br />
+          <p>
+            12.27.26
+            <br />
+            <br />
+          </p>
+        </article>
+
+        <audio id="entry-music" loop>
+          <source src="../audio/taylor.mp3" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+        </div>
+        
+      </main>
+
+      <h1 class="entry-instructions">press these</h1>
+      <a onclick="back()" class="entry-back-btn"></a>
+      <a href="../tapes.html" class="entry-home-btn"></a>
+      <a href="tel:18667193350" class="entry-call-btn"></a>
+      <a href="closedPhone.html?from=03-novacane" class="entry-closed-btn"></a>
+      
+
+      <button class="scrollDown"></button>
+      <button class="scrollUp"></button>
+      <a href="" class="next-entry"></a>
+      <a href="07-theIntimacyOfNeverSpeakingAgain.html" class="previous-entry"></a>
+      <button class="playpause" type="button"></button>
+
+      <a href="../who.html" class="entry-who-btn"></a>
+      <a href="https://www.instagram.com/thehomienova/" class="entry-instagram-btn"></a>
+      <button class="entry-ass-btn" type="button"></button>
+      <button class="entry-ftp-btn" type="button"></button>
+      <button class="entry-let-btn" type="button"></button>
+      <button class="entry-divine-feminine-btn" type="button"></button>
+
+      <button class="entry-alc-btn" type="button"></button>
+    </div>
+    <script>
+      const ref = document.referrer;
+
+      if (ref) {
+        localStorage.setItem("cameFromTape", ref);
+      }
+
+      function back() {
+        const prev = localStorage.getItem("cameFromTape");
+        if (prev) {
+          window.location.href = `${prev}`;
+        } else {
+          // fallback if somehow no data
+          window.location.href = "tapes.html";
+        }
+      }
+    </script>
+    <script>
+      window.addEventListener("load", () => {
+        // fade out preloader
+        const preloader = document.getElementById("preloader");
+        preloader.classList.add("loaded");
+      });
+    </script>
+    <script src="../script.js"></script>
+    <div id="preloader"></div>
+  </body>
+</html>
