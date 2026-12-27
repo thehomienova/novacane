@@ -506,7 +506,8 @@ if (window.innerWidth > 1028 && divineFeminineHint) {
   divineFeminineHint.style.color = "red";
 }
 
-// tape 08 (taylor) 8 button: plays the silent clip over the text, leaves the song alone
+// tape 08 (taylor): a silent clip over the text, the song keeps playing.
+// it comes up by itself when the song reaches data-video-at (seconds), or on the 8 button
 const taylorBtn = document.querySelector(".entry-taylor-btn");
 const taylorVideo = document.querySelector(".entry-taylor");
 
@@ -516,19 +517,36 @@ if (taylorBtn && taylorVideo) {
     taylorVideo.classList.remove("show");
   };
 
-  taylorBtn.addEventListener("click", () => {
-    // pressing 8 again closes it early
-    if (taylorVideo.classList.contains("show")) {
-      hideTaylor();
-      return;
-    }
+  const showTaylor = () => {
     taylorVideo.currentTime = 0;
     taylorVideo.classList.add("show");
     taylorVideo.play().catch((err) => {
       console.warn("taylor video blocked:", err);
+      hideTaylor();
     });
+  };
+
+  // pressing 8 again, or the clip itself, closes it early
+  taylorBtn.addEventListener("click", () => {
+    if (taylorVideo.classList.contains("show")) {
+      hideTaylor();
+    } else {
+      showTaylor();
+    }
   });
+  taylorVideo.addEventListener("click", hideTaylor);
   taylorVideo.addEventListener("ended", hideTaylor);
+
+  // follows the song's own clock, so pausing doesn't throw it off. once per visit
+  const videoAt = music ? parseFloat(music.dataset.videoAt) : NaN;
+  if (!Number.isNaN(videoAt)) {
+    const checkCue = () => {
+      if (music.paused || music.currentTime < videoAt) return;
+      music.removeEventListener("timeupdate", checkCue);
+      if (!taylorVideo.classList.contains("show")) showTaylor();
+    };
+    music.addEventListener("timeupdate", checkCue);
+  }
 }
 
 // entry 7 ALC button
