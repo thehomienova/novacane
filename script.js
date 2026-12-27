@@ -506,17 +506,29 @@ if (window.innerWidth > 1028 && divineFeminineHint) {
   divineFeminineHint.style.color = "red";
 }
 
-// tape 08 (taylor) 8 button: flashes the image, leaves the song alone
+// tape 08 (taylor) 8 button: plays the silent clip over the text, leaves the song alone
 const taylorBtn = document.querySelector(".entry-taylor-btn");
-const taylorImage = document.querySelector(".entry-taylor");
+const taylorVideo = document.querySelector(".entry-taylor");
 
-if (taylorBtn && taylorImage) {
+if (taylorBtn && taylorVideo) {
+  const hideTaylor = () => {
+    taylorVideo.pause();
+    taylorVideo.classList.remove("show");
+  };
+
   taylorBtn.addEventListener("click", () => {
-    taylorImage.classList.add("show");
+    // pressing 8 again closes it early
+    if (taylorVideo.classList.contains("show")) {
+      hideTaylor();
+      return;
+    }
+    taylorVideo.currentTime = 0;
+    taylorVideo.classList.add("show");
+    taylorVideo.play().catch((err) => {
+      console.warn("taylor video blocked:", err);
+    });
   });
-  taylorImage.addEventListener("animationend", () => {
-    taylorImage.classList.remove("show");
-  });
+  taylorVideo.addEventListener("ended", hideTaylor);
 }
 
 // entry 7 ALC button

@@ -336,8 +336,6 @@
   z-index: 9999;
   display: block;
   object-fit: cover;
-  object-position: 50% 30%;
-  animation: assFlash 3s ease forwards;
 }
 
 .divine-feminine-vulnerable {
