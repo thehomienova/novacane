@@ -102,6 +102,15 @@
   color: var(--ghost-white);
 }
 
+/* link inside the entry text: own color and font, no underline */
+.entry-text-link,
+.entry-text-link:visited {
+  font-family: "Orbitron Light", sans-serif;
+  font-size: 0.9em;
+  color: var(--electric-lavender);
+  text-decoration: none;
+}
+
 .entry-back-btn {
   position: absolute;
   top: 51%;
