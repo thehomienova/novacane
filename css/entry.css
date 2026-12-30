@@ -476,6 +476,17 @@
   align-self: flex-end;
 }
 
+.entry-you-resend {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.entry-you-resend:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .entry-you.show {
   display: flex;
   flex-direction: column;

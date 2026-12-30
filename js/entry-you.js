@@ -4,6 +4,11 @@ const youForm = document.querySelector(".entry-you-form");
 const youInput = document.querySelector(".entry-you-input");
 const youInvalid = document.querySelector(".entry-you-invalid");
 const youThread = document.querySelector(".entry-you-header");
+const youSubmit = document.querySelector(".entry-you-submit");
+
+// The Worker that passes emails to Buttondown (its code is in novacane-signup).
+const SIGNUP_URL =
+  "https://novacane-signup.thehomienova.workers.dev/subscribe";
 
 function addText(message, sender) {
   const bubble = document.createElement("p");
@@ -39,6 +44,66 @@ function back() {
   }
 }
 
+// Two texts from nova, sent like someone typing.
+function novaTexts(first, second) {
+  setTimeout(() => addText(first, "nova"), 300);
+  setTimeout(() => addText(second, "nova"), 1500);
+}
+
+function askForRetry() {
+  novaTexts("did you write that drunk", "wanna try again?");
+}
+
+// Returns "sent", "invalid" or "failed".
+async function sendSignup(email) {
+  try {
+    const response = await fetch(SIGNUP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const result = await response.json();
+
+    if (response.ok && result.ok) return "sent";
+    if (result.error === "invalid_email") return "invalid";
+    return "failed";
+  } catch {
+    // no internet, or the Worker didn't answer properly
+    return "failed";
+  }
+}
+
+function addResendButton(email) {
+  const resend = document.createElement("button");
+  resend.type = "button";
+  resend.classList.add("entry-you-text", "from-visitor", "entry-you-resend");
+  resend.textContent = "send it again";
+  resend.addEventListener("click", () => {
+    resend.disabled = true;
+    signUp(email);
+  });
+  youThread.append(resend);
+  youThread.scrollTop = youThread.scrollHeight;
+}
+
+async function signUp(email) {
+  youSubmit.disabled = true; // so a double tap can't send twice
+  const result = await sendSignup(email);
+  youSubmit.disabled = false;
+
+  if (result === "sent") {
+    novaTexts(
+      "bet, almost in",
+      "check ur email and tap the link so i know its u",
+    );
+  } else if (result === "invalid") {
+    askForRetry();
+  } else {
+    novaTexts("damn that didnt send", "not you tho, i blame the signal");
+    setTimeout(() => addResendButton(email), 2300);
+  }
+}
+
 if (youForm) {
   youForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -50,13 +115,11 @@ if (youForm) {
 
     addText(message, "visitor");
 
-    if (!youForm.checkValidity()) {
-      setTimeout(() => {
-        addText("did you write that drunk", "nova");
-      }, 300);
-      setTimeout(() => {
-        addText("wanan try again?", "nova");
-      }, 1500);
+    // Check before clearing the box, because clearing it makes it invalid.
+    if (youForm.checkValidity()) {
+      signUp(message);
+    } else {
+      askForRetry();
     }
 
     youInput.value = "";
