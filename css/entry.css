@@ -434,6 +434,24 @@
   opacity: 0;
 }
 
+.entry-you {
+  display: none;
+}
+
+.entry-you.show {
+  display: block;
+  position: absolute;
+  top: 3.3%;
+  left: 17%;
+  width: 64.5%;
+  height: 34%;
+  border-radius: 10px;
+  z-index: 9999;
+  padding: 2%;
+  background-color: var(--ghost-white);
+  color: black;
+}
+
 /* Tablet media queries */
 @media (min-width: 769px) and (max-width: 1024px) {
   .entry-title {
