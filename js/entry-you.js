@@ -76,10 +76,12 @@ async function sendSignup(email) {
 function addResendButton(email) {
   const resend = document.createElement("button");
   resend.type = "button";
-  resend.classList.add("entry-you-text", "from-visitor", "entry-you-resend");
+  resend.classList.add("entry-you-text", "entry-you-resend");
   resend.textContent = "send it again";
   resend.addEventListener("click", () => {
-    resend.disabled = true;
+    // Now they've really said it, so it becomes their text.
+    resend.remove();
+    addText("send it again", "visitor");
     signUp(email);
   });
   youThread.append(resend);
