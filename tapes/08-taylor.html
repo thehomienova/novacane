@@ -45,16 +45,18 @@
           </p>
         </div>
 
-        <form class="entry-you-form">
-          <label for="email" class="entry-you-label">email</label>
+        <form class="entry-you-form" novalidate>
           <input
             type="email"
             id="email"
             name="email"
             class="entry-you-input"
+            aria-label="type your email"
+            placeholder="email"
+            autocomplete="email"
             required
           />
-          <button type="submit" class="entry-you-submit">send?</button>
+          <button type="submit" class="entry-you-submit">send</button>
         </form>
 
         <div class="entry-you-invalid" hidden>
@@ -190,15 +192,7 @@
         localStorage.setItem("cameFromTape", ref);
       }
 
-      function back() {
-        const prev = localStorage.getItem("cameFromTape");
-        if (prev) {
-          window.location.href = `${prev}`;
-        } else {
-          // fallback if somehow no data
-          window.location.href = "tapes.html";
-        }
-      }
+      function back() {}
     </script>
     <script>
       window.addEventListener("load", () => {
