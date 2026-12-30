@@ -15,6 +15,7 @@ function addText(message, sender) {
 
   bubble.textContent = message;
   youThread.append(bubble);
+  youThread.scrollTop = youThread.scrollHeight;
 }
 
 if (youBtn && youSection) {
@@ -41,11 +42,23 @@ function back() {
 if (youForm) {
   youForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    const message = youInput.value;
 
-    if (youForm.checkValidity()) {
-      youInput.value = "";
-    } else {
-      youInvalid.hidden = false;
+    if (message === "") {
+      return;
     }
+
+    addText(message, "visitor");
+
+    if (!youForm.checkValidity()) {
+      setTimeout(() => {
+        addText("did you write that drunk", "nova");
+      }, 300);
+      setTimeout(() => {
+        addText("wanan try again?", "nova");
+      }, 1500);
+    }
+
+    youInput.value = "";
   });
 }
