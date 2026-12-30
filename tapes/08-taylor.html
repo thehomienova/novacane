@@ -36,6 +36,43 @@
         preload="none"
       ></video>
 
+      <div class="entry-you">
+        <div class="entry-you-header">
+          <p class="entry-you-text">yo its nova</p>
+          <p class="entry-you-text">i post when i post, usually late</p>
+          <p class="entry-you-text">
+            drop ur email so i can let u know when a new tape drops <br />
+          </p>
+        </div>
+
+        <form class="entry-you-form">
+          <label for="email" class="entry-you-label">email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="entry-you-input"
+            required
+          />
+          <button type="submit" class="entry-you-submit">send?</button>
+        </form>
+
+        <div class="entry-you-invalid" hidden>
+          <p class="entry-you-text">did you type that email drunk?</p>
+          <p class="entry-you-text">wanna try again?</p>
+        </div>
+
+        <div class="entry-you-success" hidden>
+          <p class="entry-you-text">bet you're in!</p>
+          <p class="entry-you-text">i'll update you when there's a new post</p>
+        </div>
+
+        <div class="entry-you-notsent" hidden>
+          <p class="entry-you-text">damn that didnt send</p>
+          <p class="entry-you-text">not you tho, i blame the signal</p>
+        </div>
+      </div>
+
       <main class="entry-main">
         <div id="blog-content">
           <h2 class="entry-title">2027</h2>
