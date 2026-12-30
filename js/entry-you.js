@@ -125,3 +125,21 @@ if (youForm) {
     youInput.value = "";
   });
 }
+
+// Buttondown sends people back to 08-taylor.html?confirmed after they tap the
+// link in their email.
+const pageUrl = new URL(window.location.href);
+
+if (youSection && pageUrl.searchParams.has("confirmed")) {
+  youThread.replaceChildren(); // they don't need the "drop ur email" texts
+  youSection.classList.add("show");
+
+  // Wait for the loading screen to go, so they see the texts arrive.
+  window.addEventListener("load", () => {
+    novaTexts("bet you're in!", "i'll email you when i drop something");
+  });
+
+  // Tidy the address so a refresh or a shared link doesn't show this again.
+  pageUrl.searchParams.delete("confirmed");
+  history.replaceState(null, "", pageUrl);
+}
