@@ -476,15 +476,19 @@
   align-self: flex-end;
 }
 
+/* outlined, so it looks like something to tap and not a sent text */
 .entry-you-resend {
-  border: none;
+  background-color: transparent;
+  border: 2px solid #6b35b8;
+  color: #6b35b8;
   font: inherit;
   cursor: pointer;
 }
 
-.entry-you-resend:disabled {
-  opacity: 0.5;
-  cursor: default;
+.entry-you-resend:hover,
+.entry-you-resend:focus-visible {
+  background-color: #6b35b8;
+  color: var(--ghost-white);
 }
 
 .entry-you.show {
